@@ -17,9 +17,9 @@ concurrency:
 
 jobs:
   ci:
-    uses: yatheesrinivasan/factory-ci/.github/workflows/cpp-cmake-pipeline.yml@v1.0.1
+    uses: yatheesrinivasan/factory-ci/.github/workflows/cpp-cmake-pipeline.yml@v1.1.0
     with:
-      factory_ref: v1.0.1          # keep equal to the @ref above (Renovate bumps both)
+      factory_ref: v1.1.0  # must match the @ref above; Renovate updates both
       post_build: |
         echo "### Binary size (${FACTORY_PRESET})" >> "$GITHUB_STEP_SUMMARY"
         echo '```' >> "$GITHUB_STEP_SUMMARY"
