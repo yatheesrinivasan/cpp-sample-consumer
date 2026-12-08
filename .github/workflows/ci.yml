@@ -1,0 +1,27 @@
+# Second consumer of the reusable pipeline.
+# Pinned to an exact release (safety-critical style); Renovate proposes upgrades as PRs.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: yatheesrinivasan/factory-ci/.github/workflows/cpp-cmake-pipeline.yml@v1.0.1
+    with:
+      factory_ref: v1.0.1          # keep equal to the @ref above (Renovate bumps both)
+      post_build: |
+        echo "### Binary size (${FACTORY_PRESET})" >> "$GITHUB_STEP_SUMMARY"
+        echo '```' >> "$GITHUB_STEP_SUMMARY"
+        size "${FACTORY_BUILD_DIR}/crc-tool" >> "$GITHUB_STEP_SUMMARY"
+        echo '```' >> "$GITHUB_STEP_SUMMARY"

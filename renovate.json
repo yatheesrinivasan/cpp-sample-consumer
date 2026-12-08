@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "description": "Group the reusable workflow ref and factory_ref so they always move together",
+      "matchPackageNames": ["yatheesrinivasan/factory-ci"],
+      "groupName": "factory-ci"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "factory_ref input must track the reusable workflow version",
+      "fileMatch": ["^\\.github/workflows/.+\\.ya?ml$"],
+      "matchStrings": ["factory_ref:\\s*(?<currentValue>v\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "yatheesrinivasan/factory-ci",
+      "datasourceTemplate": "github-tags"
+    }
+  ]
+}
