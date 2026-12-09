@@ -13,7 +13,7 @@ A **second consumer** of the reusable Golden Path pipeline. It shows that one CI
 | Static analysis | `src`, C11 | `src app`, C++17 |
 | Artifacts | `libringbuf.a`, `compile_commands.json` | `crc-tool` binary |
 | Hooks | none | `post_build`: binary size (text/data/bss) to the job summary |
-| Version pin | `@v1` (moving major) | `@v1.1.0` + `factory_ref: v1.1.0` (exact), upgraded by Renovate |
+| Version pin | `@v1` (moving major) | `@v1.2.0` + `factory_ref: v1.2.0` (exact), upgraded by Renovate |
 
 Everything project-specific is in [factory.yaml](factory.yaml) and the 25-line [ci.yml](.github/workflows/ci.yml).
 
@@ -27,7 +27,7 @@ cmake --workflow --preset dev
 Without a native toolchain:
 
 ```bash
-docker run --rm -v "$PWD:/src" -w /src ghcr.io/yatheesrinivasan/factory-toolchain:1.0.0 cmake --workflow --preset dev
+docker run --rm -v "$PWD:/src" -w /src ghcr.io/yatheesrinivasan/factory-toolchain:1.1.0 cmake --workflow --preset dev
 ```
 
 ## CI
