@@ -1,6 +1,6 @@
 # cpp-sample-consumer
 
-> 📋 Reviewers: the submission summary and CI evidence are in [factory-ci/docs/submission](https://github.com/yatheesrinivasan/factory-ci/blob/main/docs/submission/README.md).
+> Reviewers: the submission summary and CI evidence are in [factory-ci/docs/submission](https://github.com/yatheesrinivasan/factory-ci/blob/main/docs/submission/README.md).
 
 A **second consumer** of the reusable Golden Path pipeline. It shows that one CI building block serves a different project with a different build configuration, **without copying pipeline logic**.
 
